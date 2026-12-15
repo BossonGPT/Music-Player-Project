@@ -8,8 +8,21 @@
   </head>
   <body>
     <div id="app">
-      <h1>testestetst</h1>
-      <button id="light-mode-toggle">Click Me!!!</button>
+      <div id = "main">
+        <div id = "details">
+          <h1>Insert Songs</h1>
+          <button id="light-mode-toggle">Change Theme</button>
+        </div>
+      </div>
+      <div id = "insert-songs-div">
+        <form action="submit">
+          <label>Song</label>
+          <input type="file" accept=".mp3">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+
+
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

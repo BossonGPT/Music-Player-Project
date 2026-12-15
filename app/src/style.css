@@ -2,7 +2,7 @@ html,body,*{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-size: 10px;
+  font-size: 20px;
 }
 
 :root{
@@ -27,11 +27,21 @@ html,body,*{
 
 .dark{
   color: var(--white);
+  
   background-color: var(--dark-red);
 }
 
 body{
   transition: background-color 1s ease-out;
+}
+
+#main{
+  height: 100vh;
+  padding: 1rem;
+}
+
+#insert-songs-div{
+  height: 100vh;
 }
 
 h1 {

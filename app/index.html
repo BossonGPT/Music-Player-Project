@@ -13,13 +13,28 @@
           <h1>Insert Songs</h1>
           <button id="light-mode-toggle">Change Theme</button>
         </div>
+        <div id="info">
+            
+        </div>
       </div>
       <div id = "insert-songs-div">
-        <form action="submit">
-          <label>Song</label>
-          <input type="file" accept=".mp3">
-          <button type="submit">Submit</button>
-        </form>
+        <div id="info-submit">
+          <form action="submit">
+            <label for="song">Song</label>
+            <input type="file" accept=".mp3" id="song">
+            <br>
+            <label for="song-name">Song Name</label>
+            <input type="text" id="song-name">
+            <br>
+            <label for="album-cover">Album Cover</label>
+            <input type="file" accept="image/*" id="album-cover">
+            <br>
+            <button type="submit" id="info-submit-button">Submit</button>
+          </form>
+        </div>
+        <div id="preview">
+
+        </div>
       </div>
 
 

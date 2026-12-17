@@ -22,3 +22,30 @@ document
         break;
     }
   });
+
+let songs = [];
+
+
+
+function createSongEntry(audio,name,cover){
+  songs.push(
+    {
+      name: name,
+      cover: cover,
+      audio: audio
+    }
+  );
+}
+
+const songForm = document.getElementById("info-submit");
+songForm.addEventListener('submit', function(event){
+  event.preventDefault();
+  
+  const songAudio = document.getElementById("song").value;
+  const songName = document.getElementById("song-name").value;
+  const albumCover = document.getElementById("album-cover").value;
+
+  createSongEntry(songAudio,songName,albumCover);
+
+  }
+)

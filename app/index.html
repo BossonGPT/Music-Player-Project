@@ -14,17 +14,28 @@
           <button id="light-mode-toggle">Change Theme</button>
         </div>
         <div id="info">
+          <div id="info-div">
+            <img src="" alt="">
+          </div>
             
+            <div id="music-bar">
+              
+              <div id="music-bar-button-bar"><button id="play-button"><i class="fa-solid fa-circle-play fa-2x"></i></button></div>
+              <div id="music-bar-bar"><i class="fa-solid fa-circle-dot" id="progress-icon"></i></div>
+            </div>
+
         </div>
+
       </div>
+
       <div id = "insert-songs-div">
         <div id="info-submit">
           <form action="submit">
             <label for="song">Song</label>
-            <input type="file" accept=".mp3" id="song">
+            <input type="file" accept=".mp3" id="song" required>
             <br>
             <label for="song-name">Song Name</label>
-            <input type="text" id="song-name">
+            <input type="text" id="song-name" required>
             <br>
             <label for="album-cover">Album Cover</label>
             <input type="file" accept="image/*" id="album-cover">

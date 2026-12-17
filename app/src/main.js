@@ -24,28 +24,46 @@ document
   });
 
 let songs = [];
+let queue = [];
 
+function createSongEntry(audio, name, cover) {
+  songs.push({
+    name: name,
+    cover: cover,
+    audio: audio,
+  });
 
+  return songs.length - 1; //index
+}
 
-function createSongEntry(audio,name,cover){
-  songs.push(
-    {
-      name: name,
-      cover: cover,
-      audio: audio
-    }
-  );
+function updatePlaylist() {
+  queue.forEach((song) => {
+    let listElement = document.createElement("li");
+    listElement.textContent = song.name;
+
+    document
+      .getElementById("playlist-song-container")
+      .insertAdjacentElement("afterbegin", listElement);
+  });
+}
+
+function addToQueueAndUpdatePlaylist(song) {
+  queue.push(song);
+  updatePlaylist();
 }
 
 const songForm = document.getElementById("info-submit");
-songForm.addEventListener('submit', function(event){
+songForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  
-  const songAudio = document.getElementById("song").value;
+
+  const songAudio = URL.createObjectURL(
+    document.getElementById("song").files[0],
+  );
   const songName = document.getElementById("song-name").value;
-  const albumCover = document.getElementById("album-cover").value;
+  const albumCover = URL.createObjectURL(
+    document.getElementById("album-cover").files[0],
+  );
 
-  createSongEntry(songAudio,songName,albumCover);
-
-  }
-)
+  const indexOfSong = createSongEntry(songAudio, songName, albumCover);
+  addToQueueAndUpdatePlaylist(songs[indexOfSong]);
+});

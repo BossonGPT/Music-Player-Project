@@ -106,7 +106,7 @@ html,body,*{
 
 #info{
   position: absolute;
-  width: 60rem;
+  width: 70rem;
   height: 30rem;
   bottom: 1rem;
   right: 1rem;
@@ -134,12 +134,41 @@ html,body,*{
     flex:1;
 
     display: flex;
+    margin: -1rem 0;
+
+    #playlist{
+      flex: 1;
+      height: 70%;
+      margin-top: auto;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 0 1rem;
+
+      h2{
+        font-size: var(--h5);
+        margin-left: auto;
+        color: black;
+      }
+
+    }
 
     img{
+
+      background-color: var(--white);
       height: 100%;
       aspect-ratio: 1;
       margin-left: auto;
-      margin-right: 1rem;
+    }
+
+    ol{
+      overflow-y:scroll;
+      flex: 1 ;
+    }
+
+    li{
+      width: 100%;
+      color: black;
     }
   }
 

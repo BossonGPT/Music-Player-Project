@@ -189,6 +189,31 @@ html,body,*{
 
 }
 
+.playlist-song{
+
+  display: flex;
+  height: 5rem;
+
+  button{
+    flex: 1;
+    
+    display: flex;
+    align-items: center;
+    font-size: var(--h5);
+
+    img {
+      height: 95%;
+      aspect-ratio: 1;
+    }
+
+
+  }
+
+
+
+
+}
+
 #preview{
   width: 50vw;
 }

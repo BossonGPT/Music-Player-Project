@@ -36,20 +36,16 @@ function createSongEntry(audio, name, cover) {
   return songs.length - 1; //index
 }
 
-function updatePlaylist() {
-  queue.forEach((song) => {
-    let listElement = document.createElement("li");
-    listElement.textContent = song.name;
-
-    document
-      .getElementById("playlist-song-container")
-      .insertAdjacentElement("afterbegin", listElement);
-  });
-}
-
 function addToQueueAndUpdatePlaylist(song) {
   queue.push(song);
-  updatePlaylist();
+  let listElement = document.createElement("li");
+  listElement.innerHTML = `<button>${song.name}<img scr="${song.cover}"></button>`;
+  listElement.classList.add("playlist-song");
+  listElement.id = song.name;
+
+  document
+    .getElementById("playlist-song-container")
+    .insertAdjacentElement("afterbegin", listElement);
 }
 
 const songForm = document.getElementById("info-submit");

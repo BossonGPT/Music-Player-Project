@@ -26,6 +26,15 @@ document
 let songs = [];
 let queue = [];
 
+let currentSong;
+
+function changeCurrentSong(song){ //DICTIONARY VALUE
+  console.log("asda");
+  currentSong = song;
+  document.getElementById("song-player").src = song.audio;
+  document.getElementById("song-image").src = song.cover;
+}
+
 function createSongEntry(audio, name, cover) {
   songs.push({
     name: name,
@@ -36,12 +45,48 @@ function createSongEntry(audio, name, cover) {
   return songs.length - 1; //index
 }
 
+const audioElement = document.getElementById("song-player");
+
+function play(){
+  audioElement.play();
+}
+
+function pause(){
+  audioElement.pause();
+}
+
+let playButton = document.getElementById("play-button")
+playButton.classList.add("pause");
+playButton.querySelector("i").classList.add("fa-circle-play");
+playButton.querySelector("i").classList.add("fa-solid");
+playButton.querySelector("i").classList.add("fa-2x");
+
+playButton.addEventListener("click", function(event){
+  console.log("clickk");
+  switch (playButton.classList.contains("pause")){
+    case true:
+      playButton.classList.remove("pause");
+      playButton.querySelector("i").classList.remove("fa-circle-play");
+      playButton.classList.add("play");
+      playButton.querySelector("i").classList.add("fa-circle-pause");
+      break;
+    case false:
+      playButton.classList.remove("play");
+      playButton.querySelector("i").classList.remove("fa-circle-pause");
+      playButton.classList.add("pause");
+      playButton.querySelector("i").classList.add("fa-circle-play");
+      break;
+  }
+})
+
 function addToQueueAndUpdatePlaylist(song) {
   queue.push(song);
   let listElement = document.createElement("li");
-  listElement.innerHTML = `<button>${song.name}<img scr="${song.cover}"></button>`;
+  listElement.innerHTML = `<button>${song.name}<img src="${song.cover}"></button>`;
   listElement.classList.add("playlist-song");
   listElement.id = song.name;
+
+  listElement.addEventListener("click", function(){changeCurrentSong(song)});
 
   document
     .getElementById("playlist-song-container")

@@ -164,6 +164,7 @@ html,body,*{
     ol{
       overflow-y:scroll;
       flex: 1 ;
+      padding-top: 1rem;
     }
 
     li{
@@ -194,6 +195,7 @@ html,body,*{
   display: flex;
   height: 5rem;
 
+
   button{
     flex: 1;
     
@@ -201,12 +203,21 @@ html,body,*{
     align-items: center;
     font-size: var(--h5);
 
+  transition: transform 0.2s ease-out;
+
     img {
       height: 95%;
       aspect-ratio: 1;
+      
     }
 
 
+  }
+
+  button:hover{
+    
+    transform: scale(1,1.2);
+    z-index: 10;
   }
 
 

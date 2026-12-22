@@ -28,10 +28,13 @@ let queue = [];
 
 let currentSong;
 
+let audioElement = document.getElementById("song-player");
+
 function changeCurrentSong(song){ //DICTIONARY VALUE
   console.log("asda");
   currentSong = song;
-  document.getElementById("song-player").src = song.audio;
+  audioElement.src = song.audio
+  document.getElementById("song-title").textContent = song.name
   document.getElementById("song-image").src = song.cover;
 }
 
@@ -45,14 +48,22 @@ function createSongEntry(audio, name, cover) {
   return songs.length - 1; //index
 }
 
-const audioElement = document.getElementById("song-player");
+
 
 function play(){
   audioElement.play();
+  playButton.classList.remove("pause");
+  playButton.querySelector("i").classList.remove("fa-circle-play");
+  playButton.classList.add("play");
+  playButton.querySelector("i").classList.add("fa-circle-pause");
 }
 
 function pause(){
   audioElement.pause();
+  playButton.classList.remove("play");
+  playButton.querySelector("i").classList.remove("fa-circle-pause");
+  playButton.classList.add("pause");
+  playButton.querySelector("i").classList.add("fa-circle-play");
 }
 
 let playButton = document.getElementById("play-button")
@@ -65,16 +76,10 @@ playButton.addEventListener("click", function(event){
   console.log("clickk");
   switch (playButton.classList.contains("pause")){
     case true:
-      playButton.classList.remove("pause");
-      playButton.querySelector("i").classList.remove("fa-circle-play");
-      playButton.classList.add("play");
-      playButton.querySelector("i").classList.add("fa-circle-pause");
+      play();
       break;
     case false:
-      playButton.classList.remove("play");
-      playButton.querySelector("i").classList.remove("fa-circle-pause");
-      playButton.classList.add("pause");
-      playButton.querySelector("i").classList.add("fa-circle-play");
+      pause();
       break;
   }
 })

@@ -32,15 +32,18 @@ let audioElement = document.getElementById("song-player");
 
 function changeCurrentSong(song){ //DICTIONARY VALUE
   console.log("asda");
+  console.log(song);
   currentSong = song;
   audioElement.src = song.audio
   document.getElementById("song-title").textContent = song.name
+  document.getElementById("artist-name").textContent = song.artist
   document.getElementById("song-image").src = song.cover;
 }
 
-function createSongEntry(audio, name, cover) {
+function createSongEntry(audio, name, cover, artist) {
   songs.push({
-    name: name,
+    name: name || "unknown",
+    artist: artist || "",
     cover: cover,
     audio: audio,
   });
@@ -87,7 +90,8 @@ playButton.addEventListener("click", function(event){
 function addToQueueAndUpdatePlaylist(song) {
   queue.push(song);
   let listElement = document.createElement("li");
-  listElement.innerHTML = `<button>${song.name}<img src="${song.cover}"></button>`;
+  console.log(song);
+  listElement.innerHTML = `<button class="orbitron-medium"><img src="${song.cover}"><p>${song.name}<br>${song.artist}</p></button>`;
   listElement.classList.add("playlist-song");
   listElement.id = song.name;
 
@@ -98,18 +102,28 @@ function addToQueueAndUpdatePlaylist(song) {
     .insertAdjacentElement("afterbegin", listElement);
 }
 
-const songForm = document.getElementById("info-submit");
+const songForm = document.getElementById("form-submit");
 songForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const songAudio = URL.createObjectURL(
-    document.getElementById("song").files[0],
+    document.getElementById("form-song").files[0],
   );
-  const songName = document.getElementById("song-name").value;
+  const songName = document.getElementById("form-song-name").value;
+  const artistName = document.getElementById("form-artist-name").value;
   const albumCover = URL.createObjectURL(
-    document.getElementById("album-cover").files[0],
+    document.getElementById("form-album-cover").files[0],
   );
 
-  const indexOfSong = createSongEntry(songAudio, songName, albumCover);
+  const indexOfSong = createSongEntry(songAudio, songName, albumCover,artistName);
   addToQueueAndUpdatePlaylist(songs[indexOfSong]);
 });
+
+
+import wax from "./template-songs/wax-onett/Bee Swarm Simulator OST - Wax.mp3";
+import bssImage from "./template-songs/wax-onett/Basic_Bee_OriginalIcon.png";
+
+
+console.log(wax,bssImage);
+
+addToQueueAndUpdatePlaylist(songs[createSongEntry(wax,"Wax",bssImage,"Onett")]);

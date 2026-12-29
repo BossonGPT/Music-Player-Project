@@ -23,6 +23,7 @@ document
     }
   });
 
+
 let songs = [];
 let queue = [];
 
@@ -31,13 +32,13 @@ let currentSong;
 let audioElement = document.getElementById("song-player");
 
 function changeCurrentSong(song){ //DICTIONARY VALUE
-  console.log("asda");
-  console.log(song);
+  pause(); //AYO PAUSE
   currentSong = song;
   audioElement.src = song.audio
   document.getElementById("song-title").textContent = song.name
   document.getElementById("artist-name").textContent = song.artist
   document.getElementById("song-image").src = song.cover;
+
 }
 
 function createSongEntry(audio, name, cover, artist) {
